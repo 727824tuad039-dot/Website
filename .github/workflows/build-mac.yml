@@ -1,0 +1,39 @@
+name: Build macOS Executable
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install PySide6 opencv-python mss python-dotenv openai rapidocr-onnxruntime pyinstaller
+
+    - name: Compile Standalone Mac App
+      run: |
+        pyinstaller --onefile --windowed --add-data "assets:assets" --collect-all rapidocr_onnxruntime app.py
+
+    - name: Package Mac Application Bundle
+      run: |
+        cd dist
+        zip -r Mello_Screen_Assistant_Mac.zip app.app
+
+    - name: Upload Executable Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: Mello_Screen_Assistant_Mac
+        path: dist/Mello_Screen_Assistant_Mac.zip

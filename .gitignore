@@ -1,0 +1,22 @@
+# Executables
+app.exe
+*.exe
+
+# Environment variables
+.env
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Application folders (generated at runtime)
+history/
+logs/
+screenshots/
+
+# PyInstaller build outputs
+build/
+dist/
+*.spec
